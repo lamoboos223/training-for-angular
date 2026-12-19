@@ -1,5 +1,18 @@
 import { Component, signal } from '@angular/core';
 
+interface Greeting {
+  message: string;
+  audience: string;
+}
+
+class Greeter {
+  constructor(private greeting: Greeting) {}
+
+  text(): string {
+    return `${this.greeting.message} ${this.greeting.audience}`;
+  }
+}
+
 @Component({
   imports: [],
   selector: 'app-root',
@@ -7,5 +20,10 @@ import { Component, signal } from '@angular/core';
   templateUrl: './app.html',
 })
 export class App {
-  protected readonly title = signal('hello-world');
+  private readonly greeter = new Greeter({
+    message: 'Hello',
+    audience: 'World',
+  });
+
+  protected readonly title = signal<string>(this.greeter.text());
 }
