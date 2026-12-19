@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
+import { UserProfile } from './user-profile';
 
 @Component({
   imports: [],
@@ -6,4 +7,10 @@ import { Component } from '@angular/core';
   styleUrl: './user.css',
   templateUrl: './user.html',
 })
-export class User {}
+export class User {
+  protected readonly profile = signal<UserProfile>({
+    name: 'John Doe',
+    email: 'john.doe@example.com',
+    age: 30,
+  });
+}

@@ -18,7 +18,7 @@ If you assign the wrong kind of value, TypeScript reports an error.
 
 ## Interfaces
 
-An interface describes the shape of an object.
+An interface describes the shape of **data**, not a component. A component class holds page state. An interface describes an object such as a greeting or a user profile.
 
 ```ts
 interface Greeting {

@@ -44,4 +44,23 @@ Create a folder when:
 
 Keep small helpers such as `greeting.ts` directly in `src/app` until the folder gets crowded.
 
+`user/user.ts` from `ng generate component user` is a **component class**. Add page fields there:
+
+```ts
+export class User {
+  protected name = 'Ada';
+}
+```
+
+Use an interface when you are describing data, not the component:
+
+```ts
+export interface UserProfile {
+  name: string;
+  email: string;
+}
+```
+
+Put that in `user-profile.ts`. The component can then hold a `UserProfile` value. If the template must refresh when the value changes, store it in a signal.
+
 A sibling of `src/app` is uncommon. Static files go in `public/`, not in a new `src` folder.
