@@ -15,4 +15,9 @@ export class App {
   });
 
   protected readonly title = signal<string>(this.greeter.text());
+  protected readonly selectedName = signal('');
+
+  protected onSelected(name: string): void {
+    this.selectedName.set(name);
+  }
 }

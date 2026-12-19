@@ -1,4 +1,4 @@
-# 07. Install a library
+# 03. Install a library
 
 Install a library with **npm**, from inside the Angular project folder.
 

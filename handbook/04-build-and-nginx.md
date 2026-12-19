@@ -1,4 +1,4 @@
-# 02. Build and serve with nginx
+# 04. Build and serve with nginx
 
 `ng serve` is for development. Production uses the compiled files from `ng build`.
 

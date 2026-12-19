@@ -1,4 +1,4 @@
-# 04. The `src/app` folder
+# 02. The `src/app` folder
 
 `src/app` is the **application folder**. It holds the Angular app: the root component, routes, config, and later your other components and services.
 
@@ -26,14 +26,14 @@ src/app/
 ├── app.ts
 ├── greeting.ts
 ├── greeter.ts
-├── header/              # one component
+├── header/
 │   ├── header.ts
 │   ├── header.html
 │   └── header.css
-└── user/                # one feature
+└── user/
     ├── user.ts
-    ├── user.service.ts
-    └── user.model.ts
+    ├── user.html
+    └── user-profile.ts
 ```
 
 Create a folder when:
@@ -44,15 +44,7 @@ Create a folder when:
 
 Keep small helpers such as `greeting.ts` directly in `src/app` until the folder gets crowded.
 
-`user/user.ts` from `ng generate component user` is a **component class**. Add page fields there:
-
-```ts
-export class User {
-  protected name = 'Ada';
-}
-```
-
-Use an interface when you are describing data, not the component:
+`user/user.ts` from `ng generate component user` is a **component class**. Use an interface when you are describing data, not the component:
 
 ```ts
 export interface UserProfile {
@@ -61,6 +53,4 @@ export interface UserProfile {
 }
 ```
 
-Put that in `user-profile.ts`. The component can then hold a `UserProfile` value. If the template must refresh when the value changes, store it in a signal.
-
-A sibling of `src/app` is uncommon. Static files go in `public/`, not in a new `src` folder.
+A sibling of `src/app` is uncommon. Static files go in `public/`.

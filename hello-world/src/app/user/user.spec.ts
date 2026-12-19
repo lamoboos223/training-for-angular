@@ -22,7 +22,7 @@ describe('User', () => {
   it('should render the user name and skills', async () => {
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.textContent).toContain('John Doe');
+    expect(compiled.textContent).toContain('JOHN DOE');
     expect(compiled.textContent).toContain('Angular');
     expect(compiled.textContent).toContain('TypeScript');
     expect(compiled.textContent).toContain('RxJS');

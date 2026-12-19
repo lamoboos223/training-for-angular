@@ -1,11 +1,15 @@
-@if (response().success) {
-  <p>{{ response().data.name }}</p>
-} @else {
-  <p>{{ response().message }}</p>
-}
-
-<ul>
-  @for (skill of skills; track skill) {
-    <li>{{ skill }}</li>
+@if (ready()) {
+  @if (response().success) {
+    <p>{{ response().data.name | uppercase }} ({{ response().data.name | initials }})</p>
+  } @else {
+    <p>{{ response().message }}</p>
   }
-</ul>
+
+  <ul>
+    @for (skill of skills; track skill) {
+      <li>{{ skill }}</li>
+    }
+  </ul>
+
+  <button type="button" (click)="select()">Select user</button>
+}
