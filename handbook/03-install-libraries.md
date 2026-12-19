@@ -1,6 +1,13 @@
 # 03. Install a library
 
-Install a library with **npm**, from inside the Angular project folder.
+If you cloned the project and `node_modules/` is missing, restore every dependency first:
+
+```bash
+cd hello-world
+npm install
+```
+
+Then install a new library with **npm**, from inside the Angular project folder.
 
 ```bash
 cd hello-world

@@ -37,6 +37,28 @@ When prompted:
 
 Open [http://localhost:4200](http://localhost:4200). Stop the server with `Ctrl+C`.
 
+## Clone a project and restore packages
+
+`node_modules/` is usually not committed to Git. After you clone a repo, restore the packages from `package.json` and `package-lock.json`.
+
+```bash
+git clone <repo-url>
+cd hello-world
+npm install
+ng serve
+```
+
+`npm install` downloads Angular, RxJS, Tailwind, and the other dependencies into `node_modules/`.
+
+If the repo has more than one Angular app, install each one:
+
+```bash
+cd hello-world && npm install
+cd ../bye-world && npm install
+```
+
+You need Node.js and npm first. Do not copy `node_modules` from another machine. Reinstall it.
+
 ## Folder and file structure
 
 ```text
