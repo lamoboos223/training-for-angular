@@ -61,6 +61,40 @@ export class User {}
 
 The parent uses the child selector and lists the child in `imports`. Do not create a component with `new User()`.
 
+In `hello-world`, `App` is the parent and `User` is the child.
+
+`src/app/app.ts`:
+
+```ts
+import { User } from './user/user';
+
+@Component({
+  imports: [User],
+  selector: 'app-root',
+  templateUrl: './app.html',
+})
+export class App {}
+```
+
+`src/app/app.html`:
+
+```html
+<app-user (selected)="onSelected($event)"></app-user>
+```
+
+Angular sees `<app-user>`, creates a `User` component, and renders `user.html`.
+
+`new User()` is not used to draw the page. Angular creates the component when it finds the selector.
+
+`new` is for normal classes, such as `new Greeter(...)` in `app.ts`. In tests, Angular still creates the component for you:
+
+```ts
+fixture = TestBed.createComponent(User);
+component = fixture.componentInstance;
+```
+
+That is the test helper creating `User`, not your page code.
+
 ## Templates
 
 Angular shows a page in three steps:
