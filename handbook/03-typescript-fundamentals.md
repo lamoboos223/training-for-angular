@@ -83,6 +83,32 @@ bootstrapApplication(App, appConfig);
 
 `index.html` contains `<app-root></app-root>`. Angular creates an `App` object and draws it there. `bye-world` uses the same pattern.
 
+## Access modifiers
+
+TypeScript supports:
+
+| Modifier | Meaning |
+| --- | --- |
+| `public` | Accessible everywhere |
+| `private` | Accessible only inside the class |
+| `protected` | Accessible inside the class and subclasses |
+| `readonly` | Cannot be reassigned after initialization |
+
+If you omit the modifier, the member is `public`.
+
+```ts
+export class App {
+  private readonly greeter = new Greeter({ message: 'Hello', audience: 'World' });
+  protected readonly title = signal<string>(this.greeter.text());
+}
+```
+
+- `greeter` is `private`: only `App` uses it
+- `title` is `protected`: `app.html` can read it, other files should not
+- `readonly` means you cannot write `this.title = ...` later
+
+Angular templates can read `public` and `protected` members. They cannot read `private` members. That is why template data is usually `protected`.
+
 ## Generics
 
 A generic is a type placeholder. You fill it in when you use it.
@@ -162,6 +188,7 @@ async function loadTitle(): Promise<string> {
 | Interface | `hello-world/src/app/greeting.ts` |
 | Class | `hello-world/src/app/greeter.ts` |
 | Component class | `hello-world/src/app/app.ts` |
+| Access modifiers | `private greeter`, `protected title` in `app.ts` |
 | Generic `signal<string>` | both `app.ts` files |
 | Signal updates | `bye-world/src/app/app.ts` |
 | Promise + `async/await` | HTTP calls such as `fetch('/api/title')` |
