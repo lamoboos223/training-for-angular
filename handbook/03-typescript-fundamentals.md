@@ -32,14 +32,14 @@ const hello: Greeting = {
 };
 ```
 
-`hello-world` uses this in `src/app/app.ts`.
+`hello-world` keeps this in its own file, `src/app/greeting.ts`.
 
 ## Classes
 
 A class groups data and behavior. Angular components are classes.
 
 ```ts
-class Greeter {
+export class Greeter {
   constructor(private greeting: Greeting) {}
 
   text(): string {
@@ -48,18 +48,23 @@ class Greeter {
 }
 ```
 
+`hello-world` keeps this class in `src/app/greeter.ts`. Angular convention is one main type per file: interface, helper class, and component each get their own file.
+
 `Greeter` is a normal class. `App` is also a class, but `@Component` makes it an Angular **component**: a class that owns the page data, HTML, and CSS.
 
 From `hello-world/src/app/app.ts`:
 
 ```ts
+import { Greeter } from './greeter';
+
 @Component({
   selector: 'app-root',
   templateUrl: './app.html',
   styleUrl: './app.css',
 })
 export class App {
-  protected readonly title = signal<string>('Hello World');
+  private readonly greeter = new Greeter({ message: 'Hello', audience: 'World' });
+  protected readonly title = signal<string>(this.greeter.text());
 }
 ```
 
@@ -92,6 +97,30 @@ identity<number>(8081);          // number
 ```
 
 Angular uses generics everywhere. `signal<string>('Hello World')` means “a signal that holds a string”.
+
+## Signals
+
+A signal is a value Angular watches. When the value changes, Angular updates the template.
+
+```ts
+protected readonly title = signal<string>(this.greeter.text());
+```
+
+The template reads it by calling it:
+
+```html
+{{ title() }}
+```
+
+`title` is the signal. `title()` is the current string.
+
+In `hello-world` the title never changes, so a plain field would also work. Signals matter when the value changes later. `bye-world` starts as `Loading...`, then updates:
+
+```ts
+this.title.set('Bye World');
+```
+
+`readonly` means you cannot replace the signal object. You can still change its inner value with `title.set(...)`.
 
 ## Promises
 
@@ -130,6 +159,9 @@ async function loadTitle(): Promise<string> {
 
 | Idea | Where to look |
 | --- | --- |
-| Interface + class | `hello-world/src/app/app.ts` |
+| Interface | `hello-world/src/app/greeting.ts` |
+| Class | `hello-world/src/app/greeter.ts` |
+| Component class | `hello-world/src/app/app.ts` |
 | Generic `signal<string>` | both `app.ts` files |
+| Signal updates | `bye-world/src/app/app.ts` |
 | Promise + `async/await` | HTTP calls such as `fetch('/api/title')` |

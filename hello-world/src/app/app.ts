@@ -1,17 +1,5 @@
 import { Component, signal } from '@angular/core';
-
-interface Greeting {
-  message: string;
-  audience: string;
-}
-
-class Greeter {
-  constructor(private greeting: Greeting) {}
-
-  text(): string {
-    return `${this.greeting.message} ${this.greeting.audience}`;
-  }
-}
+import { Greeter } from './greeter';
 
 @Component({
   imports: [],
