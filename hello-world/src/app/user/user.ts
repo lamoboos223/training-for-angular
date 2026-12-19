@@ -18,4 +18,6 @@ export class User {
     success: true,
     message: 'User loaded',
   });
+
+  protected readonly skills = ['Angular', 'TypeScript', 'RxJS'];
 }

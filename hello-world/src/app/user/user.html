@@ -1,1 +1,11 @@
-<p>{{ response().data.name }}</p>
+@if (response().success) {
+  <p>{{ response().data.name }}</p>
+} @else {
+  <p>{{ response().message }}</p>
+}
+
+<ul>
+  @for (skill of skills; track skill) {
+    <li>{{ skill }}</li>
+  }
+</ul>
