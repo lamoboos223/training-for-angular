@@ -124,6 +124,28 @@ identity<number>(8081);          // number
 
 Angular uses generics everywhere. `signal<string>('Hello World')` means “a signal that holds a string”.
 
+The same idea works for API results. One interface can wrap any data type:
+
+```ts
+export interface ApiResponse<T> {
+  data: T;
+  success: boolean;
+  message: string;
+}
+```
+
+`hello-world` keeps this in `src/app/api-response.ts`. The user page fills in `T` with `UserProfile`:
+
+```ts
+protected readonly response = signal<ApiResponse<UserProfile>>({
+  data: { name: 'John Doe', email: 'john.doe@example.com', age: 30 },
+  success: true,
+  message: 'User loaded',
+});
+```
+
+`ApiResponse<UserProfile>` means: `data` is a `UserProfile`, not `string` or `number`.
+
 ## Signals
 
 A signal is a value Angular watches. When the value changes, Angular updates the template.
@@ -190,5 +212,6 @@ async function loadTitle(): Promise<string> {
 | Component class | `hello-world/src/app/app.ts` |
 | Access modifiers | `private greeter`, `protected title` in `app.ts` |
 | Generic `signal<string>` | both `app.ts` files |
+| Generic `ApiResponse<T>` | `hello-world/src/app/api-response.ts` |
 | Signal updates | `bye-world/src/app/app.ts` |
 | Promise + `async/await` | HTTP calls such as `fetch('/api/title')` |

@@ -1,4 +1,5 @@
 import { Component, signal } from '@angular/core';
+import { ApiResponse } from '../api-response';
 import { UserProfile } from './user-profile';
 
 @Component({
@@ -8,9 +9,13 @@ import { UserProfile } from './user-profile';
   templateUrl: './user.html',
 })
 export class User {
-  protected readonly profile = signal<UserProfile>({
-    name: 'John Doe',
-    email: 'john.doe@example.com',
-    age: 30,
+  protected readonly response = signal<ApiResponse<UserProfile>>({
+    data: {
+      name: 'John Doe',
+      email: 'john.doe@example.com',
+      age: 30,
+    },
+    success: true,
+    message: 'User loaded',
   });
 }
