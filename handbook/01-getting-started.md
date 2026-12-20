@@ -51,13 +51,6 @@ ng serve
 
 `npm install` downloads Angular, RxJS, Tailwind, and the other dependencies into `node_modules/`.
 
-If the repo has more than one Angular app, install each one:
-
-```bash
-cd code/hello-world && npm install
-cd ../bye-world && npm install
-```
-
 You need Node.js and npm first. Do not copy `node_modules` from another machine. Reinstall it.
 
 ## Folder and file structure

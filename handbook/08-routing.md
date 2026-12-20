@@ -5,8 +5,8 @@ The router maps a URL to a component. Routes live in `app.routes.ts`. The templa
 ```ts
 export const routes: Routes = [
   { path: '', component: Home },
-  { path: 'users', component: Users },
-  { path: 'messages/:id', component: Message },
+  { path: 'users', component: Users }, // http://localhost:4200/users
+  { path: 'messages/:id', component: Message }, // http://localhost:4200/messages/18
 ];
 ```
 

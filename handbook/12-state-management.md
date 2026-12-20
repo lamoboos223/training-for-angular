@@ -8,10 +8,10 @@ In `hello-world`, state includes `title` in `App` and `response` / `skills` in `
 protected readonly title = signal<string>(this.greeter.text());
 ```
 
-`bye-world` updates state later:
+`hello-world` updates state later:
 
 ```ts
-this.title.set('Bye World');
+this.selectedName.set(name);
 ```
 
 ## Signals
