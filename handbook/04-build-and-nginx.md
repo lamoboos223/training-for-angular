@@ -46,13 +46,13 @@ Without `try_files`, refreshing `/about` returns 404. Do not open `index.html` a
 
 ## Docker
 
-Save the config above as `code/deploy/nginx.conf`, then from the repo root:
+Save the config above as `code/web-server/nginx.conf`, then from the repo root:
 
 ```bash
 docker run --rm -p 8081:8081 -p 8082:8082 \
   -v "$PWD/code/hello-world/dist/hello-world/browser:/usr/share/nginx/html/hello-world:ro" \
   -v "$PWD/code/bye-world/dist/bye-world/browser:/usr/share/nginx/html/bye-world:ro" \
-  -v "$PWD/code/deploy/nginx.conf:/etc/nginx/conf.d/default.conf:ro" \
+  -v "$PWD/code/web-server/nginx.conf:/etc/nginx/conf.d/default.conf:ro" \
   nginx:alpine
 ```
 
