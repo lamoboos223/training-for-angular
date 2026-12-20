@@ -8,18 +8,19 @@ You use the **Angular CLI** (`ng`) to create projects, generate files, run the a
 
 ## Install on Mac
 
-You need [Homebrew](https://brew.sh). Node.js includes npm. npm installs Angular CLI.
+Node.js includes npm. npm installs Angular CLI. Install **Node 26.13.1** from the [Node.js 26.13.1 macOS installer](https://nodejs.org/dist/v26.13.1/node-v26.13.1.pkg). `brew install node` currently installs a newer Node 26 release.
 
 ```bash
-brew install node
 node --version
 npm --version
 
-npm install -g @angular/cli
+npm install -g @angular/cli@20.3.17
 ng version
 ```
 
-Use a current Node LTS release. Angular 22 supports Node 22, 24, and 26.
+`node --version` should print `v26.13.1`. `ng version` should print `Angular CLI: 20.3.17`.
+
+Angular 20 officially supports Node 20, 22, and 24. CLI 20.3.17 can run on Node 26.13.1, and `ng version` will mark Node 26 as unsupported.
 
 ## Create a hello world project
 
