@@ -38,3 +38,16 @@ def test_delete_missing_item_returns_404() -> None:
     response = client.delete("/items/99")
 
     assert response.status_code == 404
+
+
+def test_get_item_by_id() -> None:
+    response = client.get("/items/1")
+
+    assert response.status_code == 200
+    assert response.json() == {"id": 1, "name": "Milk"}
+
+
+def test_get_missing_item_returns_404() -> None:
+    response = client.get("/items/99")
+
+    assert response.status_code == 404

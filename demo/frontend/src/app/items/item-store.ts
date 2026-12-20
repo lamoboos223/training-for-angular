@@ -11,6 +11,7 @@ export class ItemStore {
   readonly loading = signal(false);
   readonly error = signal('');
   readonly count = computed(() => this.items().length);
+  readonly selectedItem = signal<Item | null>(null);
 
   load(): void {
     this.loading.set(true);
@@ -36,4 +37,11 @@ export class ItemStore {
     });
   }
   
+  getItem(id: number): void {
+    this.error.set('');
+    this.api.get(id).subscribe({
+      next: (item) => this.selectedItem.set(item),
+      error: () => this.error.set('Could not get item'),
+    });
+  }
 }

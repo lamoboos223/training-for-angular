@@ -18,6 +18,7 @@ The API is at [http://localhost:8000](http://localhost:8000).
 | Method | URL | Body |
 | --- | --- | --- |
 | GET | `/items` | |
+| GET | `/items/{id}` | |
 | POST | `/items` | `{ "name": "Eggs" }` |
 | DELETE | `/items/{id}` | |
 

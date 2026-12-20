@@ -1,1 +1,6 @@
-<p>Item Detail: {{ id }}</p>
+@if (itemStore.selectedItem(); as item) {
+    <p>{{ item.id }}: {{ item.name }}</p>
+  }
+  @if (itemStore.error()) {
+    <p>{{ itemStore.error() }}</p>
+  }

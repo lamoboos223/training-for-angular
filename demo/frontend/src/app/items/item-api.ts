@@ -24,4 +24,8 @@ export class ItemApi {
   delete(id: number) {
     return this.http.delete<void>(`${this.apiUrl}/items/${id}`);
   }
+
+  get(id: number) {
+    return this.http.get<Item>(`${this.apiUrl}/items/${id}`);
+  }
 }
