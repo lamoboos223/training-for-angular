@@ -53,4 +53,6 @@ In `item-list.html`:
 
 Wire the form and Remove button to `api.create()` and `api.delete()`, then reload the list.
 
-With `backend` running, the page should show Milk and Bread from the API. Add Eggs, then remove it.
+The backend also has `GET /items/{id}`. `ItemApi.get(id)` calls that endpoint. Step 12 uses it on the detail page.
+
+With `backend` running, the page should show Milk and Bread from the API. Add Eggs, then remove it. You can also open [http://localhost:8000/items/1](http://localhost:8000/items/1) and see `{ "id": 1, "name": "Milk" }`.

@@ -19,6 +19,7 @@ export class ItemStore {
   readonly loading = signal(false);
   readonly error = signal('');
   readonly count = computed(() => this.items().length);
+  readonly selectedItem = signal<Item | null>(null);
 
   load(): void {
     this.loading.set(true);
@@ -41,6 +42,14 @@ export class ItemStore {
     this.api.delete(id).subscribe({
       next: () => this.load(),
       error: () => this.error.set('Could not remove item'),
+    });
+  }
+
+  getItem(id: number): void {
+    this.error.set('');
+    this.api.get(id).subscribe({
+      next: (item) => this.selectedItem.set(item),
+      error: () => this.error.set('Could not get item'),
     });
   }
 }
@@ -84,3 +93,32 @@ export class ItemList {
 ```
 
 The form draft stays in `ItemForm`. That is UI state. The item list is server state.
+
+Load one item on the detail page. `getItem()` is async, so store the result in `selectedItem` and read that signal in the template. Do not return the item from `getItem()`.
+
+`src/app/items/item-detail/item-detail.ts`:
+
+```ts
+export class ItemDetail implements OnInit {
+  private readonly route = inject(ActivatedRoute);
+  protected readonly itemStore = inject(ItemStore);
+
+  ngOnInit(): void {
+    const id = Number(this.route.snapshot.paramMap.get('id'));
+    this.itemStore.getItem(id);
+  }
+}
+```
+
+`item-detail.html`:
+
+```html
+@if (itemStore.selectedItem(); as item) {
+  <p>{{ item.id }}: {{ item.name }}</p>
+}
+@if (itemStore.error()) {
+  <p>{{ itemStore.error() }}</p>
+}
+```
+
+Open [http://localhost:4200/items/1](http://localhost:4200/items/1). The page should show `1: Milk`.

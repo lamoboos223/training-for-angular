@@ -36,6 +36,13 @@ api.list().subscribe((items) => {
 
 http.expectOne('http://localhost:8000/items').flush([{ id: 1, name: 'Milk' }]);
 http.verify();
+
+api.get(1).subscribe((item) => {
+  expect(item).toEqual({ id: 1, name: 'Milk' });
+});
+
+http.expectOne('http://localhost:8000/items/1').flush({ id: 1, name: 'Milk' });
+http.verify();
 ```
 
 `provideHttpClientTesting` and `HttpTestingController` come from `@angular/common/http/testing`.

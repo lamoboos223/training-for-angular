@@ -22,7 +22,7 @@ docker run --rm -p 8000:8000 backend
 | [07](./07-dependency-injection.md) | Dependency injection | `ItemApi` service |
 | [08](./08-routing.md) | Routing and navigation | List page and item page |
 | [09](./09-forms.md) | Forms and validation | Add-item form |
-| [10](./10-http.md) | HTTP and API integration | GET, POST, DELETE |
+| [10](./10-http.md) | HTTP and API integration | GET, GET by id, POST, DELETE |
 | [11](./11-reactive-programming.md) | Reactive programming | Read the Observable responses |
 | [12](./12-state-management.md) | State management | Keep items in a store |
 | [13](./13-change-detection.md) | Change detection | `track item.id` |

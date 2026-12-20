@@ -50,4 +50,4 @@ export class ItemDetail {
 <p>Item Detail: {{ id }}</p>
 ```
 
-Open [http://localhost:4200/items/1](http://localhost:4200/items/1). The page should show `Item Detail: 1`.
+Open [http://localhost:4200/items/1](http://localhost:4200/items/1). The page should show `Item Detail: 1`. Step 12 loads that item from `GET /items/{id}`.
