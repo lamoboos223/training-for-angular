@@ -3,14 +3,14 @@
 If you cloned the project and `node_modules/` is missing, restore every dependency first:
 
 ```bash
-cd hello-world
+cd code/hello-world
 npm install
 ```
 
 Then install a new library with **npm**, from inside the Angular project folder.
 
 ```bash
-cd hello-world
+cd code/hello-world
 npm install package-name
 ```
 

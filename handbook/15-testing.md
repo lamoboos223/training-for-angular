@@ -6,7 +6,7 @@ Do not leave testing until the end. `*.spec.ts` files are unit tests. They are n
 ng test
 ```
 
-Example: `hello-world/src/app/user/user.spec.ts`
+Example: `code/hello-world/src/app/user/user.spec.ts`
 
 ```ts
 it('should create', () => {

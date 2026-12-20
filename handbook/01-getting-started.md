@@ -43,7 +43,7 @@ Open [http://localhost:4200](http://localhost:4200). Stop the server with `Ctrl+
 
 ```bash
 git clone <repo-url>
-cd hello-world
+cd code/hello-world
 npm install
 ng serve
 ```
@@ -53,7 +53,7 @@ ng serve
 If the repo has more than one Angular app, install each one:
 
 ```bash
-cd hello-world && npm install
+cd code/hello-world && npm install
 cd ../bye-world && npm install
 ```
 
