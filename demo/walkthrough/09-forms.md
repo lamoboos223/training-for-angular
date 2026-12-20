@@ -2,7 +2,7 @@
 
 Handbook: [Forms and validation](../../handbook/09-forms.md)
 
-Use a reactive form. The name is required.
+Use a reactive form. The name is required and must be at least 3 characters.
 
 `src/app/items/item-form/item-form.ts`:
 
@@ -19,7 +19,10 @@ export class ItemForm {
   readonly saved = output<string>();
 
   protected readonly form = new FormGroup({
-    name: new FormControl('', { nonNullable: true, validators: [Validators.required] }),
+    name: new FormControl('', {
+      nonNullable: true,
+      validators: [Validators.required, Validators.minLength(3)],
+    }),
   });
 
   protected save(): void {
@@ -39,7 +42,7 @@ export class ItemForm {
 <form [formGroup]="form" (ngSubmit)="save()">
   <label>
     Name
-    <input formControlName="name" />
+    <input type="text" formControlName="name" />
   </label>
   <button type="submit" [disabled]="form.invalid">Add</button>
 </form>

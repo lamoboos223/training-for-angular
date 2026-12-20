@@ -19,12 +19,12 @@ docker run --rm -p 8000:8000 backend
 | [04](./04-build-and-nginx.md) | Build and nginx | Build the frontend |
 | [05](./05-core-foundations.md) | Core foundations | Show the item list |
 | [06](./06-component-communication.md) | Component communication | Item card input and delete output |
-| [07](./07-dependency-injection.md) | Dependency injection | `ItemsApi` service |
+| [07](./07-dependency-injection.md) | Dependency injection | `ItemApi` service |
 | [08](./08-routing.md) | Routing and navigation | List page and item page |
 | [09](./09-forms.md) | Forms and validation | Add-item form |
 | [10](./10-http.md) | HTTP and API integration | GET, POST, DELETE |
 | [11](./11-reactive-programming.md) | Reactive programming | Read the Observable responses |
 | [12](./12-state-management.md) | State management | Keep items in a store |
-| [13](./13-change-detection.md) | Change detection | `OnPush` and `track` |
-| [14](./14-advanced.md) | Advanced Angular | `@defer`, pipe, accessibility |
+| [13](./13-change-detection.md) | Change detection | `track item.id` |
+| [14](./14-advanced.md) | Advanced Angular | `uppercase` pipe |
 | [15](./15-testing.md) | Testing | Unit-test the card and API |

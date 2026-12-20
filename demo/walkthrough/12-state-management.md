@@ -2,18 +2,18 @@
 
 Handbook: [State management](../../handbook/12-state-management.md)
 
-The list and the detail page both need items. Move server state into `ItemsStore`.
+Move server state into `ItemStore`.
 
-`src/app/items/items-store.ts`:
+`src/app/items/item-store.ts`:
 
 ```ts
-import { computed, inject, Injectable, signal } from '@angular/core';
-import { ItemsApi } from './items-api';
+import { Injectable, signal, inject, computed } from '@angular/core';
+import { ItemApi } from './item-api';
 import { Item } from './item';
 
 @Injectable({ providedIn: 'root' })
-export class ItemsStore {
-  private readonly api = inject(ItemsApi);
+export class ItemStore {
+  private readonly api = inject(ItemApi);
 
   readonly items = signal<Item[]>([]);
   readonly loading = signal(false);
@@ -30,8 +30,8 @@ export class ItemsStore {
     });
   }
 
-  add(name: string): void {
-    this.api.create(name).subscribe({
+  add(itemName: string): void {
+    this.api.create(itemName).subscribe({
       next: () => this.load(),
       error: () => this.error.set('Could not add item'),
     });
@@ -40,12 +40,47 @@ export class ItemsStore {
   remove(id: number): void {
     this.api.delete(id).subscribe({
       next: () => this.load(),
-      error: () => this.error.set('Could not delete item'),
+      error: () => this.error.set('Could not remove item'),
     });
   }
 }
 ```
 
-`ItemList` should call `store.load()`, `store.add()`, and `store.remove()`. Read `store.items()` in the template.
+`src/app/items/item-list/item-list.ts`:
+
+```ts
+export class ItemList {
+  protected readonly itemStore = inject(ItemStore);
+
+  ngOnInit(): void {
+    this.itemStore.load();
+  }
+
+  protected onSaved(itemName: string): void {
+    this.itemStore.add(itemName);
+  }
+
+  protected onDeleted(id: number): void {
+    this.itemStore.remove(id);
+  }
+}
+```
+
+`item-list.html`:
+
+```html
+<app-item-form (saved)="onSaved($event)" />
+
+@if (itemStore.loading()) {
+  <p>Loading...</p>
+}
+@if (itemStore.error()) {
+  <p>{{ itemStore.error() }}</p>
+}
+
+@for (item of itemStore.items(); track item.id) {
+  <app-item-card [item]="item" (deleted)="onDeleted($event)" />
+}
+```
 
 The form draft stays in `ItemForm`. That is UI state. The item list is server state.

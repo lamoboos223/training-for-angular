@@ -2,16 +2,18 @@
 
 Handbook: [Component communication](../../handbook/06-component-communication.md)
 
-The list owns the items. Each card receives one item and tells the parent when Delete is clicked.
+The list owns the items. Each card receives one item and tells the parent when Remove is clicked.
 
 `src/app/items/item-card/item-card.ts`:
 
 ```ts
 import { Component, input, output } from '@angular/core';
 import { Item } from '../item';
+import { UpperCasePipe } from '@angular/common';
 
 @Component({
   selector: 'app-item-card',
+  imports: [UpperCasePipe],
   templateUrl: './item-card.html',
 })
 export class ItemCard {
@@ -27,8 +29,8 @@ export class ItemCard {
 `src/app/items/item-card/item-card.html`:
 
 ```html
-<p>{{ item().id }}: {{ item().name }}</p>
-<button type="button" (click)="remove()">Delete</button>
+<p>{{ item().id }}: {{ item().name | uppercase }}</p>
+<button type="button" (click)="remove()">Remove</button>
 ```
 
 Update `item-list.html`:
@@ -47,4 +49,4 @@ protected onDeleted(id: number): void {
 }
 ```
 
-Clicking Delete should print the item id. The next steps will remove it for real.
+Clicking Remove should print the item id. The next steps will remove it for real.

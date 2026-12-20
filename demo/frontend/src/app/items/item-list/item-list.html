@@ -1,8 +1,11 @@
 <app-item-form (saved)="onSaved($event)" />
-<ul>
-    @for (item of items; track item.id) {
-        <li>
-            <app-item-card [item]="item" (deleted)="onDeleted($event)" />
-        </li>
-    }
-</ul>
+@if (itemStore.loading()) {
+    <p>Loading...</p>
+  }
+  @if (itemStore.error()) {
+    <p>{{ itemStore.error() }}</p>
+  }
+  
+  @for (item of itemStore.items(); track item.id) {
+    <app-item-card [item]="item" (deleted)="onDeleted($event)" />
+  }

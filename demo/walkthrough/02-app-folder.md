@@ -11,8 +11,8 @@ ng generate component items/item-list
 ng generate component items/item-card
 ng generate component items/item-form
 ng generate component items/item-detail
-ng generate service items/items-api
-ng generate service items/items-store
+ng generate service items/item-api
+ng generate service items/item-store
 ```
 
 Add the data shape as an interface, not as a component:
@@ -32,8 +32,9 @@ src/app/
 ├── app.routes.ts
 └── items/
     ├── item.ts
-    ├── items-api.ts
-    ├── items-store.ts
+    ├── api-url.ts
+    ├── item-api.ts
+    ├── item-store.ts
     ├── item-list/
     ├── item-card/
     ├── item-form/

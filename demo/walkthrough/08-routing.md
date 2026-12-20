@@ -22,17 +22,11 @@ export const routes: Routes = [
 
 ```html
 <h1>Items</h1>
-<a routerLink="/">All items</a>
+<a routerLink="/">All Items</a>
 <router-outlet />
 ```
 
-Import `RouterLink` and `RouterOutlet` in `App`.
-
-In `item-card.html`, add a link:
-
-```html
-<a [routerLink]="['/items', item().id]">Open</a>
-```
+Import `RouterLink` and `RouterOutlet` in `App`. The list is shown by the route, so `app.html` does not need `<app-item-list />`.
 
 `src/app/items/item-detail/item-detail.ts`:
 
@@ -53,7 +47,7 @@ export class ItemDetail {
 `item-detail.html`:
 
 ```html
-<p>Item {{ id }}</p>
+<p>Item Detail: {{ id }}</p>
 ```
 
-Open [http://localhost:4200/items/1](http://localhost:4200/items/1). The page should show `Item 1`.
+Open [http://localhost:4200/items/1](http://localhost:4200/items/1). The page should show `Item Detail: 1`.

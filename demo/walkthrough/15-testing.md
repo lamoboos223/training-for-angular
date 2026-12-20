@@ -8,15 +8,15 @@ From `demo/frontend`:
 ng test
 ```
 
-`item-card.spec.ts` should create the card with an input item:
+`ItemCard` has a required `item` input. Set it before `detectChanges()`:
 
 ```ts
 fixture.componentRef.setInput('item', { id: 1, name: 'Milk' });
 fixture.detectChanges();
-expect(fixture.nativeElement.textContent).toContain('Milk');
+expect(fixture.nativeElement.textContent).toContain('MILK');
 ```
 
-Test `ItemsApi` with a fake HTTP backend, not the real Docker API:
+Test `ItemApi` with a fake HTTP backend, not the real Docker API:
 
 ```ts
 TestBed.configureTestingModule({
@@ -27,7 +27,7 @@ TestBed.configureTestingModule({
   ],
 });
 
-const api = TestBed.inject(ItemsApi);
+const api = TestBed.inject(ItemApi);
 const http = TestBed.inject(HttpTestingController);
 
 api.list().subscribe((items) => {
@@ -40,4 +40,4 @@ http.verify();
 
 `provideHttpClientTesting` and `HttpTestingController` come from `@angular/common/http/testing`.
 
-When these tests pass, the walkthrough is done: the UI lists, adds, deletes, and opens items from `backend`.
+When these tests pass, the walkthrough is done: the UI lists, adds, removes, and opens items from `backend`.

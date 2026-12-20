@@ -1,4 +1,4 @@
-# 07. ItemsApi service
+# 07. ItemApi service
 
 Handbook: [Dependency injection](../../handbook/07-dependency-injection.md)
 
@@ -18,7 +18,9 @@ In `app.config.ts`, add:
 { provide: API_URL, useValue: 'http://localhost:8000' }
 ```
 
-`src/app/items/items-api.ts`:
+Use `http`, not `https`. The backend has no TLS certificate.
+
+`src/app/items/item-api.ts`:
 
 ```ts
 import { inject, Injectable } from '@angular/core';
@@ -27,7 +29,7 @@ import { API_URL } from './api-url';
 import { Item } from './item';
 
 @Injectable({ providedIn: 'root' })
-export class ItemsApi {
+export class ItemApi {
   private readonly http = inject(HttpClient);
   private readonly apiUrl = inject(API_URL);
 
@@ -35,8 +37,8 @@ export class ItemsApi {
     return this.http.get<Item[]>(`${this.apiUrl}/items`);
   }
 
-  create(name: string) {
-    return this.http.post<Item>(`${this.apiUrl}/items`, { name });
+  create(itemName: string) {
+    return this.http.post<Item>(`${this.apiUrl}/items`, { name: itemName });
   }
 
   delete(id: number) {
@@ -45,4 +47,6 @@ export class ItemsApi {
 }
 ```
 
-`providedIn: 'root'` means the whole app shares one `ItemsApi`.
+POST must send `{ name: itemName }`. A raw string returns **422**.
+
+`providedIn: 'root'` means the whole app shares one `ItemApi`.

@@ -3,7 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { API_URL } from './api-url';
 import { Item } from './item';
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class ItemApi {
   private readonly http = inject(HttpClient);
@@ -13,8 +13,8 @@ export class ItemApi {
     return this.http.get<Item[]>(`${this.apiUrl}/items`);
   }
 
-  create(item: Item) {
-    return this.http.post<Item>(`${this.apiUrl}/items`, item);
+  create(itemName: string) {
+    return this.http.post<Item>(`${this.apiUrl}/items`, {name: itemName});
   }
 
   // update(item: Item) {

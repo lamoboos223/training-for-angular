@@ -14,10 +14,12 @@ providers: [
 ]
 ```
 
+Without `provideHttpClient()`, `ItemList` crashes with `No provider found for HttpClient`.
+
 In `ItemList`, stop using the sample array. Load from the API:
 
 ```ts
-private readonly api = inject(ItemsApi);
+private readonly api = inject(ItemApi);
 protected readonly items = signal<Item[]>([]);
 protected readonly loading = signal(false);
 protected readonly error = signal('');
@@ -32,7 +34,7 @@ ngOnInit(): void {
 }
 ```
 
-Wire the form and delete button to `api.create()` and `api.delete()`, then reload the list.
+`items` is a signal, so the template must call `items()`.
 
 In `item-list.html`:
 
@@ -43,6 +45,12 @@ In `item-list.html`:
 @if (error()) {
   <p>{{ error() }}</p>
 }
+
+@for (item of items(); track item.id) {
+  <app-item-card [item]="item" (deleted)="onDeleted($event)" />
+}
 ```
 
-With `backend` running, the page should show Milk and Bread from the API. Add Eggs, then delete it.
+Wire the form and Remove button to `api.create()` and `api.delete()`, then reload the list.
+
+With `backend` running, the page should show Milk and Bread from the API. Add Eggs, then remove it.

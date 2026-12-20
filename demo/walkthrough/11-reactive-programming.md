@@ -20,6 +20,6 @@ const items = await firstValueFrom(this.api.list());
 this.items.set(items);
 ```
 
-`firstValueFrom` comes from `rxjs`. Use one style in `ItemList` and keep it.
+`firstValueFrom` comes from `rxjs`. The demo uses `subscribe()`.
 
-Do not subscribe in the template by hand. The component owns the subscription.
+Do not subscribe in the template by hand. The store owns the subscription.

@@ -10,10 +10,12 @@ For this step, put sample data on the list so the template works before HTTP is 
 
 ```ts
 import { Component } from '@angular/core';
+import { UpperCasePipe } from '@angular/common';
 import { Item } from '../item';
 
 @Component({
   selector: 'app-item-list',
+  imports: [UpperCasePipe],
   templateUrl: './item-list.html',
 })
 export class ItemList {
@@ -55,4 +57,4 @@ export class App {}
 <app-item-list />
 ```
 
-Import `UpperCasePipe` in `ItemList` if the compiler asks for it. The page should show `1: MILK` and `2: BREAD`.
+The page should show `1: MILK` and `2: BREAD`.
