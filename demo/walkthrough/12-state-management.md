@@ -1,6 +1,6 @@
 # 12. Keep items in a store
 
-Handbook: [State management](../handbook/12-state-management.md)
+Handbook: [State management](../../handbook/12-state-management.md)
 
 The list and the detail page both need items. Move server state into `ItemsStore`.
 

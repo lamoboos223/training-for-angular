@@ -1,6 +1,6 @@
 # 10. Call the API
 
-Handbook: [HTTP and API integration](../handbook/10-http.md)
+Handbook: [HTTP and API integration](../../handbook/10-http.md)
 
 Enable `HttpClient` in `app.config.ts`:
 
@@ -45,4 +45,4 @@ In `item-list.html`:
 }
 ```
 
-With `backend-api` running, the page should show Milk and Bread from the API. Add Eggs, then delete it.
+With `backend` running, the page should show Milk and Bread from the API. Add Eggs, then delete it.

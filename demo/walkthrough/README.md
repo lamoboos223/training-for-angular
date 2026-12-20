@@ -1,19 +1,19 @@
-# Items UI walkthrough
+# Frontend walkthrough
 
-Build a small Angular frontend for `code/backend-api`. Follow the steps in order. Each step uses the matching handbook lesson.
+Build a small Angular frontend for `demo/backend`. Follow the steps in order. Each step uses the matching handbook lesson.
 
-`hello-world` stays as the handbook example. This walkthrough creates a new app, `code/items-ui`.
+`hello-world` stays as the handbook example. This walkthrough creates a new app, `demo/frontend`.
 
-Start the API first. From `code/backend-api`:
+Start the API first. From `demo/backend`:
 
 ```bash
-docker build -t backend-api .
-docker run --rm -p 8000:8000 backend-api
+docker build -t backend .
+docker run --rm -p 8000:8000 backend
 ```
 
 | Step | Handbook lesson | What you build |
 | --- | --- | --- |
-| [01](./01-create-app.md) | Getting started | Create `items-ui` |
+| [01](./01-create-app.md) | Getting started | Create `frontend` |
 | [02](./02-app-folder.md) | The `src/app` folder | Item files and folders |
 | [03](./03-install-libraries.md) | Install a library | Confirm `HttpClient` is already there |
 | [04](./04-build-and-nginx.md) | Build and nginx | Build the frontend |

@@ -1,6 +1,6 @@
 # 05. Show the item list
 
-Handbook: [Core foundations](../handbook/05-core-foundations.md)
+Handbook: [Core foundations](../../handbook/05-core-foundations.md)
 
 `Item` is an interface. `ItemList` is a component class. Do not create it with `new ItemList()`.
 

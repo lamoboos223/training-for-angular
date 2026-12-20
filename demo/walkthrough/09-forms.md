@@ -1,6 +1,6 @@
 # 09. Add-item form
 
-Handbook: [Forms and validation](../handbook/09-forms.md)
+Handbook: [Forms and validation](../../handbook/09-forms.md)
 
 Use a reactive form. The name is required.
 

@@ -1,6 +1,6 @@
 # 14. Defer, pipe, and accessibility
 
-Handbook: [Advanced Angular](../handbook/14-advanced.md)
+Handbook: [Advanced Angular](../../handbook/14-advanced.md)
 
 Add a custom pipe that labels an item:
 

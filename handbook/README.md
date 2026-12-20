@@ -1,6 +1,6 @@
 # Angular handbook
 
-Read the lessons in order. To build a frontend for `backend-api`, follow the [walkthrough](../walkthrough/README.md).
+Read the lessons in order. To build a frontend for the demo backend, follow the [walkthrough](../demo/walkthrough/README.md).
 
 | Lesson | Topic |
 | --- | --- |

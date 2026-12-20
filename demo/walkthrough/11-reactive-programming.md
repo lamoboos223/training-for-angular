@@ -1,6 +1,6 @@
 # 11. Read the Observable responses
 
-Handbook: [Reactive programming](../handbook/11-reactive-programming.md)
+Handbook: [Reactive programming](../../handbook/11-reactive-programming.md)
 
 `HttpClient` returns an Observable. The request starts when you `subscribe()`.
 

@@ -1,11 +1,11 @@
 # 03. Libraries
 
-Handbook: [Install a library](../handbook/03-install-libraries.md)
+Handbook: [Install a library](../../handbook/03-install-libraries.md)
 
 If `node_modules/` is missing:
 
 ```bash
-cd code/items-ui
+cd demo/frontend
 npm install
 ```
 

@@ -1,6 +1,6 @@
 # 13. OnPush and track
 
-Handbook: [Change detection](../handbook/13-change-detection.md)
+Handbook: [Change detection](../../handbook/13-change-detection.md)
 
 Mark the card as `OnPush`. It updates when its input signal changes or when Delete is clicked.
 

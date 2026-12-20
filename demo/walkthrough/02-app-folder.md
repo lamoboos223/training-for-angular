@@ -1,10 +1,10 @@
 # 02. Create the item files
 
-Handbook: [The src/app folder](../handbook/02-app-folder.md)
+Handbook: [The src/app folder](../../handbook/02-app-folder.md)
 
 New UI code goes inside `src/app`. Generate one folder per feature.
 
-From `code/items-ui`:
+From `demo/frontend`:
 
 ```bash
 ng generate component items/item-list

@@ -1,6 +1,6 @@
 # 08. List page and item page
 
-Handbook: [Routing and navigation](../handbook/08-routing.md)
+Handbook: [Routing and navigation](../../handbook/08-routing.md)
 
 `src/app/app.routes.ts`:
 

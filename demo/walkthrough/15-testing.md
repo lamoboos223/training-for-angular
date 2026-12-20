@@ -1,8 +1,8 @@
 # 15. Test the card and API
 
-Handbook: [Testing](../handbook/15-testing.md)
+Handbook: [Testing](../../handbook/15-testing.md)
 
-From `code/items-ui`:
+From `demo/frontend`:
 
 ```bash
 ng test
@@ -40,4 +40,4 @@ http.verify();
 
 `provideHttpClientTesting` and `HttpTestingController` come from `@angular/common/http/testing`.
 
-When these tests pass, the walkthrough is done: the UI lists, adds, deletes, and opens items from `backend-api`.
+When these tests pass, the walkthrough is done: the UI lists, adds, deletes, and opens items from `backend`.

@@ -1,6 +1,6 @@
 # 06. Item card input and output
 
-Handbook: [Component communication](../handbook/06-component-communication.md)
+Handbook: [Component communication](../../handbook/06-component-communication.md)
 
 The list owns the items. Each card receives one item and tells the parent when Delete is clicked.
 

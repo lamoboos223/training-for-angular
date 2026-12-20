@@ -1,14 +1,14 @@
-# backend-api
+# backend
 
 Small items API for trying an Angular frontend. Items are kept in memory, so restarting the app resets the list.
 
 ## Start with Docker
 
-From `code/backend-api`:
+From `demo/backend`:
 
 ```bash
-docker build -t backend-api .
-docker run --rm -p 8000:8000 backend-api
+docker build -t backend .
+docker run --rm -p 8000:8000 backend
 ```
 
 The API is at [http://localhost:8000](http://localhost:8000).

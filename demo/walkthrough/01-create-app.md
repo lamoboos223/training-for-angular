@@ -1,14 +1,14 @@
 # 01. Create the app
 
-Handbook: [Getting started](../handbook/01-getting-started.md)
+Handbook: [Getting started](../../handbook/01-getting-started.md)
 
-Keep `backend-api` running on [http://localhost:8000](http://localhost:8000). Then create the frontend next to it.
+Keep `backend` running on [http://localhost:8000](http://localhost:8000). Then create the frontend next to it.
 
-From `code/`:
+From `demo/`:
 
 ```bash
-ng new items-ui
-cd items-ui
+ng new frontend
+cd frontend
 ng serve
 ```
 

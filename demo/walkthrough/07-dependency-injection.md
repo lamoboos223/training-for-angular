@@ -1,6 +1,6 @@
 # 07. ItemsApi service
 
-Handbook: [Dependency injection](../handbook/07-dependency-injection.md)
+Handbook: [Dependency injection](../../handbook/07-dependency-injection.md)
 
 Put HTTP calls in a service. Components ask Angular for that service with `inject()`.
 
