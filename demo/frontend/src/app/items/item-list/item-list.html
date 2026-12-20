@@ -1,1 +1,8 @@
-<p>item-list works!</p>
+<app-item-form (saved)="onSaved($event)" />
+<ul>
+    @for (item of items; track item.id) {
+        <li>
+            <app-item-card [item]="item" (deleted)="onDeleted($event)" />
+        </li>
+    }
+</ul>

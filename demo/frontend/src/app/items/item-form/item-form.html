@@ -1,1 +1,7 @@
-<p>item-form works!</p>
+<form [formGroup]="form" (ngSubmit)="save()">
+    <label>
+        Name
+        <input type="text" formControlName="name" />
+    </label>
+    <button type="submit" [disabled]="form.invalid">Add</button>
+</form>
